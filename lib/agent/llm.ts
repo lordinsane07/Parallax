@@ -9,20 +9,20 @@ export function createLLM(): BaseChatModel {
   const groqKey = process.env.GROQ_API_KEY;
   const googleKey = process.env.GOOGLE_API_KEY;
 
-  if (googleKey && googleKey !== "placeholder") {
-    const primaryModel = new ChatGoogleGenerativeAI({
-      model: "gemini-2.5-flash",
-      apiKey: googleKey,
-      maxOutputTokens: 4096,
+  if (groqKey && groqKey !== "placeholder") {
+    const primaryModel = new ChatGroq({
+      model: "llama-3.1-8b-instant",
+      apiKey: groqKey,
+      maxTokens: 4096,
       temperature: 0.3,
       maxRetries: 0,
     });
 
-    if (groqKey && groqKey !== "placeholder") {
-      const fallbackModel = new ChatGroq({
-        model: "llama-3.3-70b-versatile",
-        apiKey: groqKey,
-        maxTokens: 4096,
+    if (googleKey && googleKey !== "placeholder") {
+      const fallbackModel = new ChatGoogleGenerativeAI({
+        model: "gemini-2.5-flash",
+        apiKey: googleKey,
+        maxOutputTokens: 4096,
         temperature: 0.3,
       });
 
@@ -39,11 +39,11 @@ export function createLLM(): BaseChatModel {
     return primaryModel;
   }
 
-  if (groqKey && groqKey !== "placeholder") {
-    return new ChatGroq({
-      model: "llama-3.3-70b-versatile",
-      apiKey: groqKey,
-      maxTokens: 4096,
+  if (googleKey && googleKey !== "placeholder") {
+    return new ChatGoogleGenerativeAI({
+      model: "gemini-2.5-flash",
+      apiKey: googleKey,
+      maxOutputTokens: 4096,
       temperature: 0.3,
     });
   }

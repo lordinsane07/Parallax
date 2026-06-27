@@ -73,8 +73,8 @@ export function ContextualChat({ slug }: ContextualChatProps) {
           <div
             key={idx}
             className={clsx(
-              "flex max-w-[85%] gap-3",
-              msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
+              "flex w-full gap-3",
+              msg.role === "user" ? "flex-row-reverse" : "flex-row"
             )}
           >
             <div className={clsx(
@@ -85,12 +85,11 @@ export function ContextualChat({ slug }: ContextualChatProps) {
             </div>
             
             <div className={clsx(
-              "px-4 py-2 rounded-2xl text-sm leading-relaxed",
+              "px-4 py-3 rounded-2xl text-sm leading-relaxed max-w-[85%] break-words",
               msg.role === "user" 
                 ? "bg-[var(--accent-blue)] text-black rounded-tr-none" 
                 : "bg-[var(--bg-tertiary)] text-[var(--text-primary)] rounded-tl-none border border-[var(--border-color)]"
             )}>
-              {/* Note: In a real app we'd use react-markdown here */}
               <div className="whitespace-pre-wrap">{msg.content}</div>
             </div>
           </div>
