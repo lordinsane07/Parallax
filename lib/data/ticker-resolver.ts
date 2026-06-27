@@ -135,7 +135,7 @@ export function tickerToSlug(ticker: string): string {
 
 /* ── FMP Search Response Type ──────────────────────── */
 
-interface IFMPSearchResult {
+export interface IFMPSearchResult {
   symbol: string;
   name: string;
   currency: string;

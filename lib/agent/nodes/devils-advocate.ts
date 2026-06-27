@@ -68,7 +68,7 @@ export async function devilsAdvocateNode(
       bearCase: {
         primaryRisk: result.primaryRisk,
         scenarioWhereWrong: result.scenarioWhereWrong,
-        citations: result.citations,
+        citations: result.citations ?? [],
       },
       streamEvents: [
         {

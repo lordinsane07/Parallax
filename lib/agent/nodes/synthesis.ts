@@ -100,7 +100,7 @@ export async function synthesisNode(
         opportunity: result.thesis.opportunity,
         evidence: result.thesis.evidence,
         catalyst: result.thesis.catalyst,
-        citations: result.citations,
+        citations: result.citations ?? [],
       },
       streamEvents: [
         {
